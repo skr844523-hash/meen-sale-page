@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEEN — Complete Arabic social network app for sale</title>
+<meta name="description" content="Full source code for an Arabic social network: web and Android app built with React, Vite, Firebase and Capacitor. Two offers: full exclusive sale for $70, or a licence at $25 for one project / $60 multi-use.">
+<style>
+  :root{
+    --bg:#0d0b14;
+    --panel:#15121f;
+    --panel2:#1c1830;
+    --line:#2b2540;
+    --text:#ece9f6;
+    --muted:#a79fc4;
+    --brand:#7c3aed;
+    --brand2:#a855f7;
+    --green:#10b981;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;
+    background:rgba(13,11,20,.92);
+    backdrop-filter:blur(8px);
+    z-index:10;
+  }
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .head-right{display:flex;align-items:center;gap:10px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--brand2)}
+  .cta{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#fff;text-decoration:none;
+    padding:12px 22px;border-radius:12px;
+    font-weight:700;
+  }
+  .hero{padding:64px 0 40px}
+  .tag{
+    display:inline-block;background:var(--panel2);border:1px solid var(--line);
+    color:var(--muted);border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:20px;
+  }
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.25;margin:0 0 18px}
+  h1 em{color:var(--brand2);font-style:normal}
+  .lead{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:760px;margin:0 0 28px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .ghost{
+    display:inline-block;border:1px solid var(--line);color:var(--text);
+    text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:600;
+  }
+  .hero-price{
+    display:block;margin:0 0 22px;font-size:clamp(16px,2vw,19px);color:var(--text);
+  }
+  .hero-price b{color:var(--green);font-size:clamp(20px,2.6vw,26px);font-weight:800}
+  .hero-price .sep{color:var(--muted);margin:0 8px}
+  .hero-price .usd b{color:var(--brand2)}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;
+  }
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{color:var(--brand2);font-weight:800;font-size:13px;letter-spacing:1px;display:block;margin-bottom:10px}
+  .shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{padding:10px 14px;color:var(--muted);font-size:13px}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+  ul.clean li:last-child{border-bottom:0}
+  .yes::before{content:"\2713";color:var(--green);font-weight:800}
+  .no::before{content:"\2715";color:#f43f5e;font-weight:800}
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+  .buy{
+    background:linear-gradient(135deg,#1b1530,#241a3d);
+    border:1px solid var(--line);border-radius:18px;padding:28px;
+  }
+  .buy .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .note{font-size:14px;color:var(--muted);margin-top:18px}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+  @media (max-width:600px){
+    .head{flex-direction:column;align-items:flex-start}
+    .hero{padding:40px 0 24px}
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="MEEN — Complete Arabic social app for sale">
+<meta property="og:description" content="Full source code + brand. $70 (~$100) full sale, or licence $25/$60. Live on web and Android.">
+<meta property="og:image" content="https://skr844523-hash.github.io/meen-sale-page/og-en.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skr844523-hash.github.io/meen-sale-page/og-en.png">
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <div class="logo">MEEN<span>.</span></div>
+    <div class="head-right">
+      <a class="ghost" href="../">العربية</a>
+      <a class="cta" href="https://t.me/Agent7fhxbot" target="_blank" rel="noopener">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <span class="tag">Source code · Two offers: full exclusive sale, or a developer licence</span>
+  <h1>A complete Arabic social app, <em>ready to buy as source code</em></h1>
+  <p class="lead">
+    A live web and Android app: text, image and voice posts, public and private communities,
+    direct messages, an anonymous venting mode, and a full admin panel. Built with React, Vite,
+    Firebase and Capacitor. You get the whole foundation, then rebrand it and launch.
+  </p>
+  <p class="hero-price">
+    <span>Price: <b>$70</b> for the full exclusive sale</span>
+    <span class="sep">·</span>
+    <span class="usd">or licence: <b>$25</b> for one project, <b>$60</b> multi-use</span>
+  </p>
+  <div class="hero-actions">
+    <a class="cta" href="https://t.me/Agent7fhxbot" target="_blank" rel="noopener">Message the Telegram bot</a>
+    <a class="ghost" href="#screens">See the app</a>
+  </div>
+  <p class="note" style="margin-top:16px">To buy or ask a question, message the Telegram bot <b>@Agent7fhxbot</b> · follow our channel <b>@anjezna</b></p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What the app actually does</h2>
+    <p class="sub">Everything below is built and running on the live version, not a mockup.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">01</span><h3>Multi-format posts</h3><p>Text, images and voice notes, with comments, likes and follows.</p></div>
+      <div class="card"><span class="num">02</span><h3>Communities</h3><p>Public and private groups, created and managed by users themselves.</p></div>
+      <div class="card"><span class="num">03</span><h3>Direct messages</h3><p>One-to-one chats with message requests and unread state.</p></div>
+      <div class="card"><span class="num">04</span><h3>Anonymous venting mode</h3><p>Post under a pseudonym while the author's identity stays protected.</p></div>
+      <div class="card"><span class="num">05</span><h3>Notifications</h3><p>Alerts for reactions, comments and follows, stored per user in the database.</p></div>
+      <div class="card"><span class="num">06</span><h3>Full admin panel</h3><p>Stats, user management, reports and support tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Screens from the live version</h2>
+    <p class="sub">Real screenshots of the running site, not design mockups.</p>
+    <div class="shots">
+      <figure class="shot"><img src="../img/feed.png" alt="Main feed"><figcaption>Main feed</figcaption></figure>
+      <figure class="shot"><img src="../img/discover.png" alt="Discover"><figcaption>Discover: categories, trending, communities</figcaption></figure>
+      <figure class="shot"><img src="../img/communities.png" alt="Communities"><figcaption>Public and private communities</figcaption></figure>
+      <figure class="shot"><img src="../img/trending.png" alt="Trending"><figcaption>Trending posts</figcaption></figure>
+      <figure class="shot"><img src="../img/messages.png" alt="Messages"><figcaption>Direct messages</figcaption></figure>
+      <figure class="shot"><img src="../img/login.png" alt="Sign in"><figcaption>Sign in with Google, or email and password</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What is included, and what is not</h2>
+    <p class="sub">Clear from the start, so there are no surprises after the agreement.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Included</h3>
+        <ul class="clean">
+          <li class="yes">The complete source code</li>
+          <li class="yes">The name, brand and logo</li>
+          <li class="yes">Design files and assets</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not included</h3>
+        <ul class="clean">
+          <li class="no">The current Firebase backend and user data</li>
+          <li class="no">Store accounts or the domain</li>
+          <li class="no">A user base or revenue</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tech stack</h2>
+    <p class="sub">Modern, easy to extend, and not locked to a single vendor.</p>
+    <div class="stack">
+      <span class="chip">React</span>
+      <span class="chip">Vite</span>
+      <span class="chip">Firebase (Auth + Realtime DB)</span>
+      <span class="chip">Capacitor (Android)</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">CSS</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The real numbers</h2>
+    <p class="sub">Straight up, because that is what builds trust.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Around 4 users</h3><p>The app is at the very beginning, with no large user base.</p></div>
+      <div class="card"><h3>Zero revenue</h3><p>No earnings and no subscriptions. You are buying the code and the concept.</p></div>
+      <div class="card"><h3>Published on an app store</h3><p>The app is available for download on APKPure under its current name.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="wrap">
+    <h2>Two offers, pick the one that fits</h2>
+    <p class="sub">Same code, the difference is the rights you get.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="num">Offer one</span>
+        <h3>Full exclusive sale — $70</h3>
+        <p>The complete source code with the name, brand and logo, and it becomes yours alone. After the sale the other listings come down and no further licence is sold.</p>
+      </div>
+      <div class="card">
+        <span class="num">Offer two</span>
+        <h3>Non-exclusive licence — $25 one project, or $60 multi-use</h3>
+        <p>Use the code in one project under a single-developer licence for $25, or take the $60 multi-use licence. The licence does not include the name or brand, and the full sale stays available until someone buys it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="buy">
+      <div class="row">
+        <div>
+          <h2 style="margin-bottom:6px">Price: $70 for the full sale</h2>
+          <p class="sub" style="margin:0">Or licence: $25 for one project, $60 multi-use. The code is handed over after the agreement.</p>
+        </div>
+        <a class="cta" href="https://t.me/Agent7fhxbot" target="_blank" rel="noopener">Message @Agent7fhxbot on Telegram</a>
+      </div>
+      <p class="note">
+        For questions or more detail, send a message to the Telegram bot and you will get an answer.
+        No payment is requested before an agreement, and there are no middlemen.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:8px;font-size:13px;color:#7c6f9e"><span id="visitors">—</span> visitors</div>
+    MEEN — source code for sale · 2026
+  </div>
+</footer>
+
+<script src="../stats.js" defer></script>
+</body>
+</html>

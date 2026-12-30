@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مين؟ MEEN — تطبيق تواصل اجتماعي عربي كامل للبيع</title>
+<meta name="description" content="كود مصدري كامل لتطبيق تواصل اجتماعي عربي، موقع وتطبيق أندرويد، React وFirebase. عرضين: بيع كامل حصري لمشتري واحد بـ3,500 جنيه، أو ترخيص بـ25 دولار لمشروع واحد أو 60 دولار ترخيص متعدد.">
+<style>
+  :root{
+    --bg:#0d0b14;
+    --panel:#15121f;
+    --panel2:#1c1830;
+    --line:#2b2540;
+    --text:#ece9f6;
+    --muted:#a79fc4;
+    --brand:#7c3aed;
+    --brand2:#a855f7;
+    --green:#10b981;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,sans-serif;
+    line-height:1.9;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;
+    background:rgba(13,11,20,.92);
+    backdrop-filter:blur(8px);
+    z-index:10;
+  }
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .head-right{display:flex;align-items:center;gap:10px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--brand2)}
+  .cta{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#fff;text-decoration:none;
+    padding:12px 22px;border-radius:12px;
+    font-weight:700;
+  }
+  .hero{padding:64px 0 40px}
+  .tag{
+    display:inline-block;background:var(--panel2);border:1px solid var(--line);
+    color:var(--muted);border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:20px;
+  }
+  h1{font-size:clamp(28px,4.4vw,46px);line-height:1.35;margin:0 0 18px}
+  h1 em{color:var(--brand2);font-style:normal}
+  .lead{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:760px;margin:0 0 28px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .ghost{
+    display:inline-block;border:1px solid var(--line);color:var(--text);
+    text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:600;
+  }
+  .price{
+    font-weight:800;font-size:18px;
+  }
+  .price b{color:var(--green);font-size:26px}
+  .hero-price{
+    display:block;margin:0 0 22px;font-size:clamp(16px,2vw,19px);color:var(--text);
+  }
+  .hero-price b{color:var(--green);font-size:clamp(20px,2.6vw,26px);font-weight:800}
+  .hero-price .sep{color:var(--muted);margin:0 8px}
+  .hero-price .usd b{color:var(--brand2)}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 26px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;
+  }
+  .card h3{margin:0 0 8px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .num{color:var(--brand2);font-weight:800;font-size:13px;letter-spacing:1px;display:block;margin-bottom:10px}
+  .shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{padding:10px 14px;color:var(--muted);font-size:13px}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+  ul.clean li:last-child{border-bottom:0}
+  .yes::before{content:"✓";color:var(--green);font-weight:800}
+  .no::before{content:"✕";color:#f43f5e;font-weight:800}
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+  .buy{
+    background:linear-gradient(135deg,#1b1530,#241a3d);
+    border:1px solid var(--line);border-radius:18px;padding:28px;
+  }
+  .buy .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .note{font-size:14px;color:var(--muted);margin-top:18px}
+  footer{padding:34px 0 60px;color:var(--muted);font-size:14px;text-align:center}
+  @media (max-width:600px){
+    .head{flex-direction:column;align-items:flex-start}
+    .hero{padding:40px 0 24px}
+  }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="مين؟ MEEN — تطبيق تواصل اجتماعي عربي كامل للبيع">
+<meta property="og:description" content="كود مصدري + اسم + لوجو. بيع كامل 3,500 جنيه، أو ترخيص 25$/60$. شغال فعلاً على الويب وأندرويد.">
+<meta property="og:image" content="https://skr844523-hash.github.io/meen-sale-page/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skr844523-hash.github.io/meen-sale-page/og.png">
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <div class="logo">مين؟ <span>MEEN</span></div>
+    <div class="head-right">
+      <a class="ghost" href="en/">English</a>
+      <a class="cta" href="https://t.me/Agent7fhxbot" target="_blank" rel="noopener">تواصل للشراء</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <span class="tag">كود مصدري · عرضين: بيع كامل لمشتري واحد، أو ترخيص للمطورين</span>
+  <h1>تطبيق تواصل اجتماعي عربي كامل، <em>جاهز للبيع بالكود</em></h1>
+  <p class="lead">
+    موقع وتطبيق أندرويد شغالين فعلاً: منشورات نصية وصوتية وصور، مجتمعات عامة وخاصة، رسائل خاصة،
+    وضع مجهول للفضفضة، ولوحة إدارة كاملة. مبني بـ React وVite وFirebase وCapacitor.
+    بتشتري الأساس كامل وتغيّر الاسم والهوية وتطلق.
+  </p>
+  <p class="hero-price">
+    <span>السعر: <b>3,500 جنيه</b> للبيع الكامل لمشتري واحد</span>
+    <span class="sep">·</span>
+    <span class="usd">أو ترخيص: <b>25 دولار</b> لمشروع واحد، <b>60 دولار</b> ترخيص متعدد</span>
+  </p>
+  <div class="hero-actions">
+    <a class="cta" href="https://t.me/Agent7fhxbot" target="_blank" rel="noopener">كلّم البوت على تليجرام</a>
+    <a class="ghost" href="#screens">شوف التطبيق</a>
+  </div>
+  <p class="note" style="margin-top:16px">للشراء والاستفسار كلّم البوت على تليجرام <b>@Agent7fhxbot</b> · وتابع قناة أنجزنا <b>@anjezna</b></p>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>إيه اللي التطبيق بيعمله فعلاً</h2>
+    <p class="sub">كل اللي تحت ده مبني وشغال على النسخة الحية، مش مخططات.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">01</span><h3>منشورات متعددة الأشكال</h3><p>نص، صور، ورسائل صوتية، مع تعليقات وإعجابات ومتابعة.</p></div>
+      <div class="card"><span class="num">02</span><h3>مجتمعات</h3><p>مجتمعات عامة وخاصة، بإنشاء وإدارة من المستخدم نفسه.</p></div>
+      <div class="card"><span class="num">03</span><h3>رسائل خاصة</h3><p>محادثات مباشرة بين المستخدمين، مع طلبات مراسلة ووضع غير مقروء.</p></div>
+      <div class="card"><span class="num">04</span><h3>وضع مجهول للفضفضة</h3><p>نشر باسم مستعار، مع حماية لهوية صاحب المنشور.</p></div>
+      <div class="card"><span class="num">05</span><h3>إشعارات ونظام تنبيهات</h3><p>تنبيهات للتفاعل والتعليقات والمتابعة، وصفوف تنبيهات محفوظة في القاعدة.</p></div>
+      <div class="card"><span class="num">06</span><h3>لوحة إدارة كاملة</h3><p>إحصائيات، إدارة مستخدمين، إبلاغات، ودعم فني.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="wrap">
+    <h2>فيه عرضين، اختار اللي يناسبك</h2>
+    <p class="sub">نفس الكود، والفرق في الحقوق اللي بتاخدها.</p>
+    <div class="grid g2">
+      <div class="card">
+        <span class="num">العرض الأول</span>
+        <h3>بيع كامل وحصري — 3,500 جنيه</h3>
+        <p>الكود المصدري كامل مع الاسم والبراند والشعار، ويبقى ملكك لوحدك. بعد البيع بشيل باقي الإعلانات، ومفيش أي ترخيص بيتنشر بعدها.</p>
+      </div>
+      <div class="card">
+        <span class="num">العرض التاني</span>
+        <h3>ترخيص غير حصري — 25 دولار لمشروع واحد، أو 60 دولار ترخيص متعدد</h3>
+        <p>بتستخدم الكود في مشروع واحد بترخيص لمطور واحد بـ25 دولار، أو ترخيص متعدد بـ60 دولار. الترخيص مش بيشمل الاسم والبراند، والبيع الكامل لسه متاح لغاية ما حد يشتريه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>صور من النسخة الحية</h2>
+    <p class="sub">سكرين شوت حقيقية من الموقع الشغال، مش صور تصميم.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/feed.png" alt="الفيد الرئيسي"><figcaption>الفيد الرئيسي</figcaption></figure>
+      <figure class="shot"><img src="img/discover.png" alt="اكتشف"><figcaption>اكتشف: تصنيفات، ترند، ومجتمعات</figcaption></figure>
+      <figure class="shot"><img src="img/communities.png" alt="المجتمعات"><figcaption>المجتمعات العامة والخاصة</figcaption></figure>
+      <figure class="shot"><img src="img/trending.png" alt="التريند"><figcaption>التريند والمنشورات الرائجة</figcaption></figure>
+      <figure class="shot"><img src="img/messages.png" alt="الرسائل"><figcaption>الرسائل المباشرة</figcaption></figure>
+      <figure class="shot"><img src="img/login.png" alt="الدخول"><figcaption>تسجيل الدخول: جوجل أو بريد وكلمة سر</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>إيه اللي داخل وإيه اللي مش داخل</h2>
+    <p class="sub">واضح من الأول، عشان مفيش مفاجآت بعد الاتفاق.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>داخل في البيع</h3>
+        <ul class="clean">
+          <li class="yes">الكود المصدري كامل</li>
+          <li class="yes">الاسم والبراند والشعار</li>
+          <li class="yes">ملفات التصميم والتصميمات</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>مش داخل في البيع</h3>
+        <ul class="clean">
+          <li class="no">الباك إند الحالي (Firebase) وبيانات المستخدمين</li>
+          <li class="no">أي حسابات متاجر أو دومين</li>
+          <li class="no">قاعدة مستخدمين أو دخل</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>التقنيات</h2>
+    <p class="sub">كود حديث وسهل التطوير، ومش مربوط بأي مزوّد واحد.</p>
+    <div class="stack">
+      <span class="chip">React</span>
+      <span class="chip">Vite</span>
+      <span class="chip">Firebase (Auth + Realtime DB)</span>
+      <span class="chip">Capacitor (أندرويد)</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">CSS</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>الأرقام الحقيقية</h2>
+    <p class="sub">بصراحة كاملة، لأن ده اللي بيبني الثقة.</p>
+    <div class="grid g3">
+      <div class="card"><h3>حوالي 4 مستخدمين</h3><p>التطبيق في بدايته، من غير قاعدة مستخدمين كبيرة.</p></div>
+      <div class="card"><h3>صفر دخل</h3><p>مفيش أرباح ولا اشتراكات. البيع للكود والفكرة.</p></div>
+      <div class="card"><h3>منشور على متجر أندرويد</h3><p>التطبيق موجود للتحميل على APKPure باسمه الحالي.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="buy">
+      <div class="row">
+        <div>
+          <h2 style="margin-bottom:6px">السعر: 3,500 جنيه للبيع الكامل</h2>
+          <p class="sub" style="margin:0">أو ترخيص: 25 دولار لمشروع واحد، و60 دولار ترخيص متعدد. الكود بيتسلّم بعد الاتفاق.</p>
+        </div>
+        <a class="cta" href="https://t.me/Agent7fhxbot" target="_blank" rel="noopener">تواصل على تليجرام @Agent7fhxbot</a>
+      </div>
+      <p class="note">
+        للاستفسار أو لطلب تفاصيل أكتر، ابعت رسالة على بوت تليجرام وهنرد عليك.
+        مش بنطلب أي دفع قبل الاتفاق، ومفيش وسطاء.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:8px;font-size:13px;color:#7c6f9e"><span id="visitors">—</span> زائر</div>
+    مين؟ MEEN — كود مصدري للبيع · 2026
+  </div>
+</footer>
+
+<script src="stats.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MEEN cover</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:720px;overflow:hidden}
+  body{
+    font-family:"Noto Kufi Arabic","Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% 10%, rgba(168,85,247,.28), transparent 60%),
+      radial-gradient(700px 500px at 10% 90%, rgba(124,58,237,.22), transparent 60%),
+      #0d0b14;
+    color:#ece9f6; display:flex; align-items:center; gap:34px; padding:46px 56px;
+  }
+  .text{flex:1;min-width:0}
+  .brand{font-size:44px;font-weight:800;letter-spacing:.5px;margin-bottom:14px}
+  .brand span{color:#a855f7}
+  .kicker{display:inline-block;background:rgba(168,85,247,.15);border:1px solid #3a2d5c;color:#c9bff0;
+    border-radius:999px;padding:7px 16px;font-size:16px;margin-bottom:16px}
+  h1{font-size:42px;line-height:1.35;font-weight:800;margin-bottom:14px}
+  h1 em{color:#a855f7;font-style:normal}
+  .lead{font-size:19px;color:#a79fc4;line-height:1.7;margin-bottom:18px}
+  ul{list-style:none;margin-bottom:20px}
+  li{font-size:18px;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start}
+  li::before{content:"✓";color:#10b981;font-weight:800}
+  .prices{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{background:#15121f;border:1px solid #2b2540;border-radius:12px;padding:9px 15px;font-size:17px}
+  .chip b{color:#10b981}
+  .chip.usd b{color:#a855f7}
+  .contact{font-size:16px;color:#a79fc4}
+  .contact b{color:#ece9f6}
+  .shots{width:470px;display:flex;gap:12px;align-items:center}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .shot{border-radius:16px;overflow:hidden;border:1px solid #2b2540;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#15121f}
+  .shot img{display:block;width:100%;height:auto}
+  .col.left{margin-top:-26px}
+  .col.right{margin-top:26px}
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand">مين؟ <span>MEEN</span></div>
+    <span class="kicker">كود مصدري · موقع + تطبيق أندرويد</span>
+    <h1>تطبيق تواصل اجتماعي عربي كامل<br><em>جاهز للبيع — كود + اسم + لوجو</em></h1>
+    <p class="lead">مش فكرة ولا مخطط: تطبيق شغال فعلاً بمستخدمين ومجتمعات ورسايل ولوحة إدارة.</p>
+    <ul>
+      <li>جاهز ومبني: React + Firebase، ويعمل كموقع وكتطبيق أندرويد</li>
+      <li>اللي بياخده المشتري: الكود الكامل + الاسم والبراند والتصميمات</li>
+      <li>السعر: 3,500 جنيه للبيع الكامل · أو ترخيص 25$ / 60$</li>
+    </ul>
+    <div class="prices">
+      <span class="chip">بيع كامل <b>3,500 جنيه</b></span>
+      <span class="chip usd">ترخيص <b>25$</b> / <b>60$</b></span>
+    </div>
+    <div class="contact">للشراء والاستفسار: البوت <b dir="ltr">@Agent7fhxbot</b> · القناة <b dir="ltr">@anjezna</b></div>
+  </div>
+  <div class="shots">
+    <div class="col left">
+      <div class="shot"><img src="../img/feed.png" alt=""></div>
+      <div class="shot"><img src="../img/messages.png" alt=""></div>
+    </div>
+    <div class="col right">
+      <div class="shot"><img src="../img/discover.png" alt=""></div>
+      <div class="shot"><img src="../img/login.png" alt=""></div>
+    </div>
+  </div>
+</body>
+</html>

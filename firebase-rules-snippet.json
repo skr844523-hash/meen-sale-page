@@ -1,0 +1,24 @@
+{
+  "salePageStats": {
+    ".read": false,
+    ".write": false,
+    "visits": {
+      "$row": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['t','page'])"
+      }
+    },
+    "sections": {
+      "$row": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['t','page','id'])"
+      }
+    },
+    "events": {
+      "$row": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['t','page','kind'])"
+      }
+    }
+  }
+}
